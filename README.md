@@ -8,10 +8,10 @@ A queue abstraction for the PinkCrab Perique Plugin Framework. Comes with a buil
 ![GitHub contributors](https://img.shields.io/github/contributors/Pink-Crab/Perique-Queue?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/Pink-Crab/Perique-Queue)
 
-[![WP 6.6 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_6.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_6.yaml)
-[![WP 6.7 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_7.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_7.yaml)
-[![WP 6.8 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_8.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_8.yaml)
-[![WP 6.9 [PHP8.0-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_9.yaml)
+[![WP 6.9 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_6_9.yaml)
+[![WP 7.0 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_7_0.yaml)
+[![WP 7.1 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_7_1.yaml)
+[![WP 7.2 [PHP8.2-8.4] Tests](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/Pink-Crab/Perique-Queue/actions/workflows/WP_7_2.yaml)
 
 [![codecov](https://codecov.io/gh/Pink-Crab/Perique-Queue/branch/master/graph/badge.svg?token=0sWrPDNZMt)](https://codecov.io/gh/Pink-Crab/Perique-Queue)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Queue/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Pink-Crab/Perique-Queue/?branch=master)
@@ -128,12 +128,12 @@ For more details on the `Abstract_Listener` class, please [see the docs here](./
 
 ## Requires
 * [PinkCrab Perique Framework V2.1 and above.](https://github.com/Pink-Crab/Perqiue-Framework)
-* PHP 8.0+
+* PHP 8.2+
 
 ## Tested Against
 
-* PHP 8.0, 8.1, 8.2, 8.3 & 8.4
-* WP 6.6, 6.7, 6.8 & 6.9
+* PHP 8.2, 8.3 & 8.4
+* WP 6.9, 7.0, 7.1 & 7.2
 * MySQL 8.4
 
 ## License
@@ -146,6 +146,7 @@ http://www.opensource.org/licenses/mit-license.html
 * For support of all versions before Perique V2, please use version 1.0.* of this module.
 
 ## Change Log ##
+* 2.1.3 - Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * 2.1.2 - Default Action Scheduler path is now resolved via `Composer\InstalledVersions`, so it works when Perique Queue is installed as a dependency, not only as the root package (fixes #26). `woocommerce/action-scheduler` bumped to `4.2.*`. Requires `composer-runtime-api: ^2.0`.
 * 2.1.1 - Drop PHP 7.x, require PHP 8.0+. Modernise the tooling chain (PHPStan 2.x at level max, PHPUnit 8|9, WPCS 3.x, phpunit-polyfills widened to include v4). Replace the WP 6.3/6.4/6.5/6.6 workflows with the WP 6.6–6.9 matrix (PHP 8.0–8.4, `mysql:8.4`) using `codecov/codecov-action@v4`. Suppress the WP 6.8 `wp_is_block_theme` early-call notice in `tests/wp-config.php`. Add `.scrutinizer.yml` + `tests/.env` from the canonical sources. **Action Scheduler switched from a vendored `lib/action-scheduler/` copy to a composer dependency (`woocommerce/action-scheduler: 3.9.*` → installs 3.9.3).** Default load path in `Action_Scheduler_Driver::setup()` now points at `vendor/woocommerce/action-scheduler/action-scheduler.php`; the `pinkcrab_queue_action_scheduler_path` filter still overrides for consumers that want to reuse WooCommerce's copy. `tests/bootstrap.php` updated to the new path. Drop the `Codeclimate Maintainability` badge from the README.
 * 2.1.0 - Support for Perique V2.1.* and updated Action Scheduler to 3.9.1
