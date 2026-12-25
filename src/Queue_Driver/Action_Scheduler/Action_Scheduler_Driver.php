@@ -27,6 +27,7 @@ namespace PinkCrab\Queue\Queue_Driver\Action_Scheduler;
 
 use DateTimeImmutable;
 use ActionScheduler_Store;
+use Composer\InstalledVersions;
 use PinkCrab\Queue\Event\Event;
 use PinkCrab\Queue\Queue_Driver\Queue;
 use PinkCrab\Queue\Queue_Driver\Action_Scheduler\Action_Scheduler_Dispatcher;
@@ -76,19 +77,8 @@ class Action_Scheduler_Driver implements Queue {
 			return;
 		}
 
-		// Path to Action Scheduler plugin directory.
-		$path = join(
-			\DIRECTORY_SEPARATOR,
-			array(
-				dirname( __DIR__, 3 ),
-				'lib',
-				'action-scheduler',
-				'action-scheduler.php',
-			)
-		);
-
-		// Filter the path to the action-scheduler path.
-		$path = apply_filters( 'pinkcrab_queue_action_scheduler_path', $path );
+		// Consumers can override the path, e.g. to reuse WooCommerce's bundled copy.
+		$path = apply_filters( 'pinkcrab_queue_action_scheduler_path', self::default_action_scheduler_path() );
 
 		// Check if the file exists.
 		if ( ! file_exists( $path ) ) {
@@ -100,6 +90,25 @@ class Action_Scheduler_Driver implements Queue {
 
 		// Mark as included.
 		self::$included = true;
+	}
+
+	/**
+	 * Get the path to the composer-installed Action Scheduler entry file.
+	 *
+	 * @param string $package The composer package name.
+	 * @return string Empty string if the package has no install path.
+	 */
+	private static function default_action_scheduler_path( string $package = 'woocommerce/action-scheduler' ): string {
+		if ( ! InstalledVersions::isInstalled( $package ) ) {
+			return '';
+		}
+
+		$install_path = InstalledVersions::getInstallPath( $package );
+		if ( ! is_string( $install_path ) ) {
+			return '';
+		}
+
+		return $install_path . \DIRECTORY_SEPARATOR . 'action-scheduler.php';
 	}
 
 	/**
